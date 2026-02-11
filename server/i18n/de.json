@@ -4395,8 +4395,8 @@
     "translation": "Konnte Verbindung mit dem WebSocket-Server nicht aufbauen."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Die Nutzungsbedingungen von GitLab haben sich geändert. Bitte gehe zu {{.URL}} um sie zu akzeptieren und versuche dann, dich erneut an Mattermost anzumelden."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Die Nutzungsbedingungen von Keycloak haben sich geändert. Bitte gehe zu {{.URL}} um sie zu akzeptieren und versuche dann, dich erneut an Mattermost anzumelden."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

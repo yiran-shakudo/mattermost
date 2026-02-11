@@ -174,18 +174,18 @@ describe('User Management', () => {
     it('MM-T931 Users - Can\'t update a user\'s email address if user has other signin method', () => {
         // # Update config.
         cy.apiUpdateConfig({
-            GitLabSettings: {
+            KeycloakSettings: {
                 Enable: true,
             },
         });
         cy.visit('/admin_console/user_management/users');
 
-        cy.apiCreateUser().then(({user: gitlabUser}) => {
-            cy.apiUpdateUserAuth(gitlabUser.id, gitlabUser.email, '', 'gitlab');
+        cy.apiCreateUser().then(({user: keycloakUser}) => {
+            cy.apiUpdateUserAuth(keycloakUser.id, keycloakUser.email, '', 'keycloak');
 
             // # Search for the user.
-            cy.get('#input_searchTerm').clear().type(gitlabUser.email).wait(TIMEOUTS.HALF_SEC);
-            cy.get('#systemUsersTable-cell-0_emailColumn').should('contain', gitlabUser.email);
+            cy.get('#input_searchTerm').clear().type(keycloakUser.email).wait(TIMEOUTS.HALF_SEC);
+            cy.get('#systemUsersTable-cell-0_emailColumn').should('contain', keycloakUser.email);
 
             // # Open actions menu.
             cy.get('#systemUsersTable-cell-0_actionsColumn').click().wait(TIMEOUTS.HALF_SEC);

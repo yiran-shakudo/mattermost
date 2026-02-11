@@ -153,15 +153,15 @@ const ErrorMessage: React.FC<Props> = ({type, message, service, isGuest}: Props)
                     </p>
                     <p>
                         <FormattedMessage
-                            id='error.oauth_missing_code.gitlab'
+                            id='error.oauth_missing_code.keycloak'
                             defaultMessage='For {link} please make sure you followed the setup instructions.'
                             values={{
                                 link: (
                                     <ErrorLink
-                                        url={'https://docs.mattermost.com/deployment/sso-gitlab.html'}
+                                        url={'https://docs.mattermost.com/deployment/sso-keycloak.html'}
                                         message={defineMessage({
-                                            id: 'error.oauth_missing_code.gitlab.link',
-                                            defaultMessage: 'GitLab',
+                                            id: 'error.oauth_missing_code.keycloak.link',
+                                            defaultMessage: 'Keycloak',
                                         })}
                                     />
                                 ),

@@ -108,8 +108,8 @@
     "translation": "Vkládání veřejných odkazů není povoleno."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Podmínky služby GitLab byly aktualizovány. Přejděte na {{.URL}}, abyste je přijali, a poté se pokuste znovu přihlásit do Mattermostu."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Podmínky služby Keycloak byly aktualizovány. Přejděte na {{.URL}}, abyste je přijali, a poté se pokuste znovu přihlásit do Mattermostu."
   },
   {
     "id": "model.utils.decode_json.app_error",

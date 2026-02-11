@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`components/user_settings/display/UserSettingsDisplay should match snapshot, enable gitlab 1`] = `
+exports[`components/user_settings/display/UserSettingsDisplay should match snapshot, enable keycloak 1`] = `
 <div
   aria-labelledby="securityButton"
   id="securitySettings"

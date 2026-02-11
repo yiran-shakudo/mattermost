@@ -20,7 +20,7 @@ exports[`components/AnnouncementBar should match snapshot, admin configured bar 
     color=""
     enableBanner={true}
     enablePreviewMode={false}
-    enableSignUpWithGitLab={false}
+    enableSignUpWithKeycloak={false}
     isLoggedIn={true}
     isTallBanner={false}
     license={
@@ -56,7 +56,7 @@ exports[`components/AnnouncementBar should match snapshot, admin configured bar 
     color=""
     enableBanner={true}
     enablePreviewMode={false}
-    enableSignUpWithGitLab={false}
+    enableSignUpWithKeycloak={false}
     isLoggedIn={true}
     isTallBanner={false}
     license={

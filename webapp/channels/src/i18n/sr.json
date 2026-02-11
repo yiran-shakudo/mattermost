@@ -216,7 +216,7 @@
   "admin.announcement_banner_feature_discovery.title": "Направите прилагођене банере са најавама са Mattermost Professional",
   "admin.audits.reload": "Поново учитај записнике корисничке активности",
   "admin.authentication.email": "Е-мејл идентификација",
-  "admin.authentication.gitlab": "GitLab",
+  "admin.authentication.keycloak": "Keycloak",
   "admin.authentication.guest_access": "гостујући приступ",
   "admin.authentication.ldap": "AD/LDAP",
   "admin.authentication.mfa": "вишефакторска аутентификација",

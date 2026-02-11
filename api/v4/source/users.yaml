@@ -342,7 +342,7 @@
                   description: Service-specific authentication data, such as email address.
                   type: string
                 auth_service:
-                  description: The authentication service, one of "email", "gitlab",
+                  description: The authentication service, one of "email", "keycloak",
                     "ldap", "saml", "office365", "google", and "".
                   type: string
                 password:

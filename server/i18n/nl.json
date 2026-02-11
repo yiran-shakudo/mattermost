@@ -4395,8 +4395,8 @@
     "translation": "Kon niet verbinden met de WebSocket-server."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab's gebruiksvoorwaarden zijn bijgewerkt. Ga naar {{.URL}} om deze te aanvaarden probeer opnieuw in te loggen op Mattermost."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Keycloak's gebruiksvoorwaarden zijn bijgewerkt. Ga naar {{.URL}} om deze te aanvaarden probeer opnieuw in te loggen op Mattermost."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

@@ -44,7 +44,7 @@ type PluginNameMap = {
 };
 export const PLUGIN_NAME_TO_ID_MAP: PluginNameMap = {
     github: 'github',
-    gitlab: 'com.github.manland.mattermost-plugin-gitlab',
+    keycloak: 'com.github.manland.mattermost-plugin-keycloak',
     jira: 'jira',
     zoom: 'zoom',
     servicenow: 'mattermost-plugin-servicenow',
@@ -62,7 +62,7 @@ export type Form = {
     };
     plugins: {
         github: boolean;
-        gitlab: boolean;
+        keycloak: boolean;
         jira: boolean;
         zoom: boolean;
         servicenow: boolean;
@@ -92,7 +92,7 @@ export const emptyForm = deepFreeze({
     },
     plugins: {
         github: false,
-        gitlab: false,
+        keycloak: false,
         jira: false,
         zoom: false,
         servicenow: false,

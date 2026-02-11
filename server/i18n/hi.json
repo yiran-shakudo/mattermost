@@ -404,8 +404,8 @@
     "translation": "उपयोगकर्ता स्थिति सेट करने में असमर्थ। अज्ञात उपयोगकर्ता स्थिति।"
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab की सेवा की शर्तें अपडेट हो गई हैं। कृपया उन्हें स्वीकार करने के लिए gitlab.com पर जाएं और फिर Mattermost में फिर से लॉग इन करने का प्रयास करें।"
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Keycloak की सेवा की शर्तें अपडेट हो गई हैं। कृपया उन्हें स्वीकार करने के लिए keycloak.com पर जाएं और फिर Mattermost में फिर से लॉग इन करने का प्रयास करें।"
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",

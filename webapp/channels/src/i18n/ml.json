@@ -277,7 +277,7 @@
   "post_body.check_for_out_of_channel_mentions.message_last": "? അവർക്ക് എല്ലാ സന്ദേശ ചരിത്രത്തിലേക്കും ആക്സസ് ഉണ്ടായിരിക്കും.",
   "search_header.results": "തിരയൽ ഫലങ്ങൾ",
   "user.settings.general.email": "ഇമെയിൽ",
-  "user.settings.general.emailGitlabCantUpdate": "ഗിറ്റ്ലാബ് വഴിയാണ് ലോഗിൻ ചെയ്യുന്നത്. ഇമെയിൽ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിയില്ല. അറിയിപ്പുകൾക്കായി ഉപയോഗിക്കുന്ന ഇമെയിൽ വിലാസം {email} ആണ്.",
+  "user.settings.general.emailKeycloakCantUpdate": "ഗിറ്റ്ലാബ് വഴിയാണ് ലോഗിൻ ചെയ്യുന്നത്. ഇമെയിൽ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിയില്ല. അറിയിപ്പുകൾക്കായി ഉപയോഗിക്കുന്ന ഇമെയിൽ വിലാസം {email} ആണ്.",
   "user.settings.general.emailGoogleCantUpdate": "ലോഗിൻ ചെയ്യുന്നത് ഗൂഗിൾ വഴിയാണ്. ഇമെയിൽ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിയില്ല. അറിയിപ്പുകൾക്കായി ഉപയോഗിക്കുന്ന ഇമെയിൽ വിലാസം {email} ആണ്.",
   "user.settings.general.emailLdapCantUpdate": "AD/LDAP വഴിയാണ് ലോഗിൻ ചെയ്യുന്നത്. ഇമെയിൽ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിയില്ല. അറിയിപ്പുകൾക്കായി ഉപയോഗിക്കുന്ന ഇമെയിൽ വിലാസം {email} ആണ്.",
   "user.settings.general.emailOffice365CantUpdate": "ഓഫീസ് 365 വഴിയാണ് ലോഗിൻ ചെയ്യുന്നത്. ഇമെയിൽ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിയില്ല. അറിയിപ്പുകൾക്കായി ഉപയോഗിക്കുന്ന ഇമെയിൽ വിലാസം {email} ആണ്.",

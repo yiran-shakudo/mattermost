@@ -180,7 +180,7 @@
   "admin.billing.subscription.planDetails.features.mfa": "Multi-Factor Authentication (MFA)",
   "admin.billing.subscription.planDetails.features.mfaEnforcement": "MFA enforcement",
   "admin.billing.subscription.planDetails.features.multilanguage": "Köptildi audarmalar",
-  "admin.billing.subscription.planDetails.features.multiplatformSso": "Gitlab, Google, and O365 bir-rettik kiru",
+  "admin.billing.subscription.planDetails.features.multiplatformSso": "Keycloak, Google, and O365 bir-rettik kiru",
   "admin.billing.subscription.planDetails.features.premiumSupport": "Premium Koldau (optendi upgrade)",
   "admin.billing.subscription.planDetails.features.readOnlyChannels": "Tek okuga arnalgan xabarlandıru arnaları",
   "admin.billing.subscription.planDetails.features.sharedChannels": "Ortak arnalar (jakında keledi)",

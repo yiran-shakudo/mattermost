@@ -5,7 +5,7 @@ import AnnouncementBannerFeatureDiscovery from './announcement_banner';
 import ComplianceExportFeatureDiscovery from './compliance_export';
 import CustomTermsOfServiceFeatureDiscovery from './custom_terms_of_service';
 import DataRetentionFeatureDiscovery from './data_retention';
-import GitLabFeatureDiscovery from './gitlab';
+import KeycloakFeatureDiscovery from './keycloak';
 import GroupsFeatureDiscovery from './groups';
 import GuestAccessFeatureDiscovery from './guest_access';
 import LDAPFeatureDiscovery from './ldap';
@@ -20,7 +20,7 @@ export {
     SAMLFeatureDiscovery,
     OpenIDFeatureDiscovery,
     OpenIDCustomFeatureDiscovery,
-    GitLabFeatureDiscovery,
+    KeycloakFeatureDiscovery,
     AnnouncementBannerFeatureDiscovery,
     ComplianceExportFeatureDiscovery,
     CustomTermsOfServiceFeatureDiscovery,

@@ -4400,8 +4400,8 @@
     "translation": "Не вдалося підключитися до сервера WebSocket."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Умови використання GitLab оновилися. Будь ласка, перейдіть за посиланням {{.URL}}, щоб прийняти їх, а потім спробуйте увійти до Mattermost ще раз."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Умови використання Keycloak оновилися. Будь ласка, перейдіть за посиланням {{.URL}}, щоб прийняти їх, а потім спробуйте увійти до Mattermost ще раз."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

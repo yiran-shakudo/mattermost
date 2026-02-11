@@ -191,7 +191,7 @@
   "admin.advance.metrics": "წარმადობის მონიტორინგი",
   "admin.audits.reload": "მომხმარებლების აქტივობის ლოგების ხელახლა ჩატვირთვა",
   "admin.authentication.email": "ელ-ფოსტით აუთენტიფიკაცია",
-  "admin.authentication.gitlab": "GitLab",
+  "admin.authentication.keycloak": "Keycloak",
   "admin.authentication.guest_access": "სტუმრების დაშვება (ბეტა)",
   "admin.authentication.ldap": "AD/LDAP",
   "admin.authentication.mfa": "მულტი-ფქტორიანი აუთენტიფიკაცია",

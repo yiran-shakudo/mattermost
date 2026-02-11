@@ -4390,8 +4390,8 @@
     "translation": "无法连接 WebSocket 服务器。"
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab 的使用条款已更新。请到 {{.URL}} 接受新的使用条款后再尝试登入 Mattermost。"
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Keycloak 的使用条款已更新。请到 {{.URL}} 接受新的使用条款后再尝试登入 Mattermost。"
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

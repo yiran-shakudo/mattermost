@@ -1379,7 +1379,7 @@ describe('Actions.Users', () => {
             post('/users/login/switch').
             reply(200, {follow_link: '/login'});
 
-        const {data} = await store.dispatch(Actions.switchEmailToOAuth('gitlab', TestHelper.basicUser!.email, TestHelper.basicUser!.password));
+        const {data} = await store.dispatch(Actions.switchEmailToOAuth('keycloak', TestHelper.basicUser!.email, TestHelper.basicUser!.password));
         expect(data).toEqual({follow_link: '/login'});
     });
 
@@ -1388,7 +1388,7 @@ describe('Actions.Users', () => {
             post('/users/login/switch').
             reply(200, {follow_link: '/login'});
 
-        const {data} = await store.dispatch(Actions.switchOAuthToEmail('gitlab', TestHelper.basicUser!.email, TestHelper.basicUser!.password));
+        const {data} = await store.dispatch(Actions.switchOAuthToEmail('keycloak', TestHelper.basicUser!.email, TestHelper.basicUser!.password));
 
         expect(data).toEqual({follow_link: '/login'});
     });

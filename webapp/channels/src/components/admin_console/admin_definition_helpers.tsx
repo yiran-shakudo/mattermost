@@ -76,16 +76,16 @@ export const validators = {
 };
 
 export const usesLegacyOauth = (config: Partial<AdminConfig>, state: any, license?: ClientLicense, enterpriseReady?: boolean, consoleAccess?: ConsoleAccess, cloud?: CloudState) => {
-    if (!config.GitLabSettings || !config.GoogleSettings || !config.Office365Settings) {
+    if (!config.KeycloakSettings || !config.GoogleSettings || !config.Office365Settings) {
         return false;
     }
 
     return it.any(
         it.all(
-            it.not(it.configContains('GitLabSettings', 'Scope', 'openid')),
+            it.not(it.configContains('KeycloakSettings', 'Scope', 'openid')),
             it.any(
-                it.configIsTrue('GitLabSettings', 'Id'),
-                it.configIsTrue('GitLabSettings', 'Secret'),
+                it.configIsTrue('KeycloakSettings', 'Id'),
+                it.configIsTrue('KeycloakSettings', 'Secret'),
             ),
         ),
         it.all(

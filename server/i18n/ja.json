@@ -4390,8 +4390,8 @@
     "translation": "ウェブソケットサーバーへ接続できません。"
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "GitLabの利用規約が更新されました。{{.URL}}で新しい利用規約に同意してから、もう一度Mattermostへログインしてみてください。"
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Keycloakの利用規約が更新されました。{{.URL}}で新しい利用規約に同意してから、もう一度Mattermostへログインしてみてください。"
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

@@ -16,11 +16,11 @@ export default () => (
             cx='20.5996'
             cy='20.002'
             r='20'
-            fill='url(#pattern-gitlab)'
+            fill='url(#pattern-keycloak)'
         />
         <defs>
             <pattern
-                id='pattern-gitlab'
+                id='pattern-keycloak'
                 patternContentUnits='objectBoundingBox'
                 width='1'
                 height='1'

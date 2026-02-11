@@ -310,9 +310,9 @@ describe('components/AdminSidebar', () => {
                     Secret: 'googleSecret',
                     Scope: 'scope',
                 } as SSOSettings,
-                GitLabSettings: {
-                    Id: 'gitlabID',
-                    Secret: 'gitlabSecret',
+                KeycloakSettings: {
+                    Id: 'keycloakID',
+                    Secret: 'keycloakSecret',
                     Scope: 'scope',
                 } as SSOSettings,
                 Office365Settings: {
@@ -375,9 +375,9 @@ describe('components/AdminSidebar', () => {
                     Secret: 'googleSecret',
                     Scope: 'scope',
                 } as SSOSettings,
-                GitLabSettings: {
-                    Id: 'gitlabID',
-                    Secret: 'gitlabSecret',
+                KeycloakSettings: {
+                    Id: 'keycloakID',
+                    Secret: 'keycloakSecret',
                     Scope: 'scope',
                 } as SSOSettings,
                 Office365Settings: {
@@ -446,9 +446,9 @@ describe('components/AdminSidebar', () => {
                     Secret: 'googleSecret',
                     Scope: 'scope',
                 } as SSOSettings,
-                GitLabSettings: {
-                    Id: 'gitlabID',
-                    Secret: 'gitlabSecret',
+                KeycloakSettings: {
+                    Id: 'keycloakID',
+                    Secret: 'keycloakSecret',
                     Scope: 'scope',
                 } as SSOSettings,
                 Office365Settings: {
@@ -511,9 +511,9 @@ describe('components/AdminSidebar', () => {
                     Secret: 'googleSecret',
                     Scope: 'scope',
                 } as SSOSettings,
-                GitLabSettings: {
-                    Id: 'gitlabID',
-                    Secret: 'gitlabSecret',
+                KeycloakSettings: {
+                    Id: 'keycloakID',
+                    Secret: 'keycloakSecret',
                     Scope: 'scope',
                 } as SSOSettings,
                 Office365Settings: {

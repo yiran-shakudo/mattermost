@@ -159,12 +159,12 @@ describe('Authentication', () => {
     });
 
     it('MM-T1765 - Authentication - Email - Creation with email = false', () => {
-        // # Disable user sign up and enable GitLab
+        // # Disable user sign up and enable Keycloak
         cy.apiUpdateConfig({
             EmailSettings: {
                 EnableSignUpWithEmail: false,
             },
-            GitLabSettings: {
+            KeycloakSettings: {
                 Enable: true,
             },
         });
@@ -173,7 +173,7 @@ describe('Authentication', () => {
         cy.visit(`/signup_user_complete/?id=${testTeam.invite_id}`);
 
         cy.findByText('Create your account with one of the following:').should('exist');
-        cy.findByText('GitLab', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible');
+        cy.findByText('Keycloak', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible');
 
         // * Email and Password option does not exist
         cy.findByText('Email address').should('not.exist');

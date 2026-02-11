@@ -4390,8 +4390,8 @@
     "translation": "Unable to connect to the WebSocket server."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab 서비스 약관이 변경되었습니다. {{.URL}}으로 이동하여 수락한 다음 Mattermost에 다시 로그인해주세요."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Keycloak 서비스 약관이 변경되었습니다. {{.URL}}으로 이동하여 수락한 다음 Mattermost에 다시 로그인해주세요."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

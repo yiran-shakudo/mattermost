@@ -902,7 +902,7 @@ func (u *User) IsSSOUser() bool {
 }
 
 func (u *User) IsOAuthUser() bool {
-	return u.AuthService == ServiceGitlab ||
+	return u.AuthService == ServiceKeycloak ||
 		u.AuthService == ServiceGoogle ||
 		u.AuthService == ServiceOffice365 ||
 		u.AuthService == ServiceOpenid

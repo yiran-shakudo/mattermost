@@ -35,7 +35,7 @@ function mapStateToProps(state: GlobalState, ownProps: Props) {
 
     const enableOAuthServiceProvider = config.EnableOAuthServiceProvider === 'true';
     const allowedToSwitchToEmail = config.EnableSignUpWithEmail === 'true' && (config.EnableSignInWithEmail === 'true' || config.EnableSignInWithUsername === 'true');
-    const enableSignUpWithGitLab = config.EnableSignUpWithGitLab === 'true';
+    const enableSignUpWithKeycloak = config.EnableSignUpWithKeycloak === 'true';
     const enableSignUpWithGoogle = config.EnableSignUpWithGoogle === 'true';
     const enableSignUpWithOpenId = config.EnableSignUpWithOpenId === 'true';
     const enableLdap = config.EnableLdap === 'true';
@@ -47,7 +47,7 @@ function mapStateToProps(state: GlobalState, ownProps: Props) {
         canUseAccessTokens: tokensEnabled && userHasTokenRole,
         enableOAuthServiceProvider,
         allowedToSwitchToEmail,
-        enableSignUpWithGitLab,
+        enableSignUpWithKeycloak,
         enableSignUpWithGoogle,
         enableSignUpWithOpenId,
         enableLdap,

@@ -719,7 +719,7 @@ export class UserSettingsGeneralTab extends PureComponent<Props, State> {
                 );
 
                 submit = this.submitEmail;
-            } else if (this.props.user.auth_service === Constants.GITLAB_SERVICE) {
+            } else if (this.props.user.auth_service === Constants.KEYCLOAK_SERVICE) {
                 inputs.push(
                     <div
                         key='oauthEmailInfo'
@@ -727,8 +727,8 @@ export class UserSettingsGeneralTab extends PureComponent<Props, State> {
                     >
                         <div className='setting-list__hint pb-3'>
                             <FormattedMessage
-                                id='user.settings.general.emailGitlabCantUpdate'
-                                defaultMessage='Login occurs through GitLab. Email cannot be updated. Email address used for notifications is {email}.'
+                                id='user.settings.general.emailKeycloakCantUpdate'
+                                defaultMessage='Login occurs through Keycloak. Email cannot be updated. Email address used for notifications is {email}.'
                                 values={{
                                     email: this.state.originalEmail,
                                 }}
@@ -849,11 +849,11 @@ export class UserSettingsGeneralTab extends PureComponent<Props, State> {
         let describe: JSX.Element|string = '';
         if (this.props.user.auth_service === '') {
             describe = this.props.user.email;
-        } else if (this.props.user.auth_service === Constants.GITLAB_SERVICE) {
+        } else if (this.props.user.auth_service === Constants.KEYCLOAK_SERVICE) {
             describe = (
                 <FormattedMessage
-                    id='user.settings.general.loginGitlab'
-                    defaultMessage='Login done through GitLab ({email})'
+                    id='user.settings.general.loginKeycloak'
+                    defaultMessage='Login done through Keycloak ({email})'
                     values={{
                         email: this.state.originalEmail,
                     }}

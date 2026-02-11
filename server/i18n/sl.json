@@ -152,8 +152,8 @@
     "translation": "Statusa uporabnika ni mogoče nastaviti. Neznan status uporabnika."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Pogoji storitve GitLab so posodobljeni. Prosimo, pojdite na gitlab.com, da jih sprejmete in se nato poskusite znova prijaviti v Mattermost."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Pogoji storitve Keycloak so posodobljeni. Prosimo, pojdite na keycloak.com, da jih sprejmete in se nato poskusite znova prijaviti v Mattermost."
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",

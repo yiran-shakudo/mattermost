@@ -316,20 +316,20 @@ func TestDiffSanitized(t *testing.T) {
 			"",
 		},
 		{
-			"sensitive GitLabSettings.Secret",
+			"sensitive KeycloakSettings.Secret",
 			func() *model.Config {
 				cfg := defaultConfigGen()
-				cfg.GitLabSettings.Secret = model.NewPointer("base")
+				cfg.KeycloakSettings.Secret = model.NewPointer("base")
 				return cfg
 			}(),
 			func() *model.Config {
 				cfg := defaultConfigGen()
-				cfg.GitLabSettings.Secret = model.NewPointer("actual")
+				cfg.KeycloakSettings.Secret = model.NewPointer("actual")
 				return cfg
 			}(),
 			ConfigDiffs{
 				{
-					Path:      "GitLabSettings.Secret",
+					Path:      "KeycloakSettings.Secret",
 					BaseVal:   model.FakeSetting,
 					ActualVal: model.FakeSetting,
 				},

@@ -1276,8 +1276,8 @@
     "translation": "معیارهای مرتب سازی نامعتبر است."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "شرایط خدمات GitLab به روز شده است. لطفاً برای پذیرش آنها به gitlab.com بروید و دوباره سعی کنید وارد Mattermost شوید."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "شرایط خدمات Keycloak به روز شده است. لطفاً برای پذیرش آنها به keycloak.com بروید و دوباره سعی کنید وارد Mattermost شوید."
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",

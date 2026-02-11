@@ -385,7 +385,7 @@
   "user.settings.display.timezone": "समय क्षेत्र",
   "user.settings.general.close": "बन्द",
   "user.settings.general.email": "ईमेल",
-  "user.settings.general.emailGitlabCantUpdate": "गितल्याब मार्फत लगइन हुन्छ। ईमेल अपडेट गर्न सकिदैन। सूचनाहरूको लागि प्रयोग गरिएको ईमेल ठेगाना {email} हो।",
+  "user.settings.general.emailKeycloakCantUpdate": "गितल्याब मार्फत लगइन हुन्छ। ईमेल अपडेट गर्न सकिदैन। सूचनाहरूको लागि प्रयोग गरिएको ईमेल ठेगाना {email} हो।",
   "user.settings.general.emailGoogleCantUpdate": "गूगल मार्फत लगइन हुन्छ। ईमेल अपडेट गर्न सकिदैन। सूचनाहरूको लागि प्रयोग गरिएको ईमेल ठेगाना {email} हो।",
   "user.settings.general.emailLdapCantUpdate": "AD/LDAP मार्फत लगइन हुन्छ। ईमेल अपडेट गर्न सकिदैन। सूचनाहरूको लागि प्रयोग गरिएको ईमेल ठेगाना {email} हो।",
   "user.settings.general.emailOffice365CantUpdate": "अफिश ३६५ मार्फत लगइन हुन्छ। ईमेल अपडेट गर्न सकिदैन। सूचनाहरूको लागि प्रयोग गरिएको ईमेल ठेगाना {email} हो।",

@@ -59,7 +59,7 @@ type Props = {
     canUseAccessTokens: boolean;
     enableOAuthServiceProvider: boolean;
     allowedToSwitchToEmail: boolean;
-    enableSignUpWithGitLab: boolean;
+    enableSignUpWithKeycloak: boolean;
     enableSignUpWithGoogle: boolean;
     enableSignUpWithOpenId: boolean;
     enableLdap: boolean;
@@ -373,9 +373,9 @@ export class SecurityTab extends React.PureComponent<Props, State> {
             } else {
                 // Map auth service to corresponding formatted message
                 const authServiceMessages: Record<string, string> = {
-                    [Constants.GITLAB_SERVICE]: this.props.intl.formatMessage({
-                        id: 'user.settings.security.passwordGitlabCantUpdate',
-                        defaultMessage: 'Login occurs through GitLab. Password cannot be updated.',
+                    [Constants.KEYCLOAK_SERVICE]: this.props.intl.formatMessage({
+                        id: 'user.settings.security.passwordKeycloakCantUpdate',
+                        defaultMessage: 'Login occurs through Keycloak. Password cannot be updated.',
                     }),
                     [Constants.LDAP_SERVICE]: this.props.intl.formatMessage({
                         id: 'user.settings.security.passwordLdapCantUpdate',
@@ -461,11 +461,11 @@ export class SecurityTab extends React.PureComponent<Props, State> {
                     }}
                 />
             );
-        } else if (this.props.user.auth_service === Constants.GITLAB_SERVICE) {
+        } else if (this.props.user.auth_service === Constants.KEYCLOAK_SERVICE) {
             describe = (
                 <FormattedMessage
-                    id='user.settings.security.loginGitlab'
-                    defaultMessage='Login done through GitLab'
+                    id='user.settings.security.loginKeycloak'
+                    defaultMessage='Login done through Keycloak'
                 />
             );
         } else if (this.props.user.auth_service === Constants.LDAP_SERVICE) {
@@ -532,7 +532,7 @@ export class SecurityTab extends React.PureComponent<Props, State> {
         let max = null;
         if (active) {
             let emailOption;
-            let gitlabOption;
+            let keycloakOption;
             let googleOption;
             let office365Option;
             let openidOption;
@@ -540,8 +540,8 @@ export class SecurityTab extends React.PureComponent<Props, State> {
             let samlOption;
 
             if (user.auth_service === '') {
-                if (this.props.enableSignUpWithGitLab) {
-                    gitlabOption = (
+                if (this.props.enableSignUpWithKeycloak) {
+                    keycloakOption = (
                         <div className='pb-3'>
                             <Link
                                 className='btn btn-primary'
@@ -551,12 +551,12 @@ export class SecurityTab extends React.PureComponent<Props, State> {
                                     '&old_type=' +
                                     user.auth_service +
                                     '&new_type=' +
-                                    Constants.GITLAB_SERVICE
+                                    Constants.KEYCLOAK_SERVICE
                                 }
                             >
                                 <FormattedMessage
-                                    id='user.settings.security.switchGitlab'
-                                    defaultMessage='Switch to Using GitLab SSO'
+                                    id='user.settings.security.switchKeycloak'
+                                    defaultMessage='Switch to Using Keycloak SSO'
                                 />
                             </Link>
                             <br/>
@@ -713,7 +713,7 @@ export class SecurityTab extends React.PureComponent<Props, State> {
             inputs.push(
                 <div key='userSignInOption'>
                     {emailOption}
-                    {gitlabOption}
+                    {keycloakOption}
                     {googleOption}
                     {office365Option}
                     {openidOption}
@@ -762,11 +762,11 @@ export class SecurityTab extends React.PureComponent<Props, State> {
                 defaultMessage='Email and Password'
             />
         );
-        if (this.props.user.auth_service === Constants.GITLAB_SERVICE) {
+        if (this.props.user.auth_service === Constants.KEYCLOAK_SERVICE) {
             describe = (
                 <FormattedMessage
-                    id='user.settings.security.gitlab'
-                    defaultMessage='GitLab'
+                    id='user.settings.security.keycloak'
+                    defaultMessage='Keycloak'
                 />
             );
         } else if (this.props.user.auth_service === Constants.GOOGLE_SERVICE) {
@@ -982,7 +982,7 @@ export class SecurityTab extends React.PureComponent<Props, State> {
         const passwordSection = this.createPasswordSection();
 
         let numMethods = 0;
-        numMethods = this.props.enableSignUpWithGitLab ? numMethods + 1 : numMethods;
+        numMethods = this.props.enableSignUpWithKeycloak ? numMethods + 1 : numMethods;
         numMethods = this.props.enableSignUpWithGoogle ? numMethods + 1 : numMethods;
         numMethods = this.props.enableSignUpWithOffice365 ? numMethods + 1 : numMethods;
         numMethods = this.props.enableSignUpWithOpenId ? numMethods + 1 : numMethods;

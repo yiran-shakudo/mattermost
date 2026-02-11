@@ -38,8 +38,8 @@ func desanitize(actual, target *model.Config) {
 		target.EmailSettings.SMTPPassword = actual.EmailSettings.SMTPPassword
 	}
 
-	if *target.GitLabSettings.Secret == model.FakeSetting {
-		target.GitLabSettings.Secret = actual.GitLabSettings.Secret
+	if *target.KeycloakSettings.Secret == model.FakeSetting {
+		target.KeycloakSettings.Secret = actual.KeycloakSettings.Secret
 	}
 
 	if target.GoogleSettings.Secret != nil && *target.GoogleSettings.Secret == model.FakeSetting {

@@ -141,7 +141,7 @@ const prepackagedPlugins = [
     'com.mattermost.plugin-channel-export',
     'com.mattermost.custom-attributes',
     'github',
-    'com.github.manland.mattermost-plugin-gitlab',
+    'com.github.manland.mattermost-plugin-keycloak',
     'com.mattermost.plugin-incident-management',
     'jenkins',
     'jira',

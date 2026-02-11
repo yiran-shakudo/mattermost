@@ -4396,8 +4396,8 @@
     "translation": "Imposibil de conectat la serverul WebSocket."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Termenii și condițiile GitLab au fost actualizați. Te rog du-te la gitlab.com pentru a le accepta și apoi încercați să vă conectați din nou la Mattermost."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Termenii și condițiile Keycloak au fost actualizați. Te rog du-te la keycloak.com pentru a le accepta și apoi încercați să vă conectați din nou la Mattermost."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

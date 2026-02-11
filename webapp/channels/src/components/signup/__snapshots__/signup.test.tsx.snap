@@ -200,10 +200,10 @@ exports[`components/signup/Signup should match snapshot for all signup options e
             className="signup-body-card-form-login-options"
           >
             <ExternalLoginButton
-              icon={<LoginGitlabIcon />}
-              id="gitlab"
-              key="gitlab"
-              label="GitLab"
+              icon={<LoginKeycloakIcon />}
+              id="keycloak"
+              key="keycloak"
+              label="Keycloak"
               onClick={[Function]}
               style={
                 Object {
@@ -211,7 +211,7 @@ exports[`components/signup/Signup should match snapshot for all signup options e
                   "color": "",
                 }
               }
-              url="/oauth/gitlab/signup"
+              url="/oauth/keycloak/signup"
             />
           </div>
           <p
@@ -366,10 +366,10 @@ exports[`components/signup/Signup should match snapshot for all signup options e
             className="signup-body-card-form-login-options"
           >
             <ExternalLoginButton
-              icon={<LoginGitlabIcon />}
-              id="gitlab"
-              key="gitlab"
-              label="GitLab"
+              icon={<LoginKeycloakIcon />}
+              id="keycloak"
+              key="keycloak"
+              label="Keycloak"
               onClick={[Function]}
               style={
                 Object {
@@ -377,7 +377,7 @@ exports[`components/signup/Signup should match snapshot for all signup options e
                   "color": "",
                 }
               }
-              url="/oauth/gitlab/signup"
+              url="/oauth/keycloak/signup"
             />
             <ExternalLoginButton
               icon={<LoginGoggleIcon />}

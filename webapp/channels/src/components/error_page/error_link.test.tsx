@@ -8,10 +8,10 @@ import ErrorLink from 'components/error_page/error_link';
 
 describe('components/error_page/ErrorLink', () => {
     const baseProps = {
-        url: 'https://docs.mattermost.com/deployment/sso-gitlab.html',
+        url: 'https://docs.mattermost.com/deployment/sso-keycloak.html',
         message: {
-            id: 'error.oauth_missing_code.gitlab.link',
-            defaultMessage: 'GitLab',
+            id: 'error.oauth_missing_code.keycloak.link',
+            defaultMessage: 'Keycloak',
         },
     };
 

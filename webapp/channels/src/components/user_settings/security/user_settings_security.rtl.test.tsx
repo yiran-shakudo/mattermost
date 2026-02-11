@@ -34,7 +34,7 @@ describe('components/user_settings/security/UserSettingsSecurityTab - Auth Servi
         canUseAccessTokens: true,
         enableOAuthServiceProvider: false,
         allowedToSwitchToEmail: true,
-        enableSignUpWithGitLab: true,
+        enableSignUpWithKeycloak: true,
         enableSignUpWithGoogle: true,
         enableSignUpWithOpenId: true,
         enableLdap: true,
@@ -49,18 +49,18 @@ describe('components/user_settings/security/UserSettingsSecurityTab - Auth Servi
     };
 
     describe('Password section auth service messages', () => {
-        it('should display GitLab message when user auth_service is gitlab', () => {
+        it('should display Keycloak message when user auth_service is keycloak', () => {
             const props = {
                 ...baseProps,
                 user: {
                     ...user,
-                    auth_service: Constants.GITLAB_SERVICE,
+                    auth_service: Constants.KEYCLOAK_SERVICE,
                 } as UserProfile,
             };
 
             renderWithContext(<SecurityTab {...props}/>);
 
-            expect(screen.getByText('Login occurs through GitLab. Password cannot be updated.')).toBeInTheDocument();
+            expect(screen.getByText('Login occurs through Keycloak. Password cannot be updated.')).toBeInTheDocument();
         });
 
         it('should display LDAP message when user auth_service is ldap', () => {
@@ -150,7 +150,7 @@ describe('components/user_settings/security/UserSettingsSecurityTab - Auth Servi
             expect(screen.queryByText('New Password')).not.toBeInTheDocument();
 
             // And should not show any of the specific auth service messages
-            expect(screen.queryByText('Login occurs through GitLab. Password cannot be updated.')).not.toBeInTheDocument();
+            expect(screen.queryByText('Login occurs through Keycloak. Password cannot be updated.')).not.toBeInTheDocument();
             expect(screen.queryByText('Login occurs through Google Apps. Password cannot be updated.')).not.toBeInTheDocument();
         });
 

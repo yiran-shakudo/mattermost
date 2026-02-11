@@ -69,7 +69,7 @@ exports[`components/error_page/ErrorMessage should match snapshot, oauth_access_
     id="error.oauth_access_denied"
     values={
       Object {
-        "service": "Gitlab",
+        "service": "Keycloak",
       }
     }
   />
@@ -96,7 +96,7 @@ exports[`components/error_page/ErrorMessage should match snapshot, oauth_missing
       id="error.oauth_missing_code"
       values={
         Object {
-          "service": "Gitlab",
+          "service": "Keycloak",
         }
       }
     />
@@ -142,17 +142,17 @@ exports[`components/error_page/ErrorMessage should match snapshot, oauth_missing
   <p>
     <MemoizedFormattedMessage
       defaultMessage="For {link} please make sure you followed the setup instructions."
-      id="error.oauth_missing_code.gitlab"
+      id="error.oauth_missing_code.keycloak"
       values={
         Object {
           "link": <ErrorLink
             message={
               Object {
-                "defaultMessage": "GitLab",
-                "id": "error.oauth_missing_code.gitlab.link",
+                "defaultMessage": "Keycloak",
+                "id": "error.oauth_missing_code.keycloak.link",
               }
             }
-            url="https://docs.mattermost.com/deployment/sso-gitlab.html"
+            url="https://docs.mattermost.com/deployment/sso-keycloak.html"
           />,
         }
       }

@@ -3096,7 +3096,7 @@ func (s *MmctlUnitTestSuite) TestUserEditAuthdataCmd() {
 		userArg := "testUser"
 		newAuthdata := ""
 		authData := "existingauth"
-		mockUser := model.User{Id: "userId", Username: "testUser", Email: "test@example.com", AuthData: &authData, AuthService: model.UserAuthServiceGitlab}
+		mockUser := model.User{Id: "userId", Username: "testUser", Email: "test@example.com", AuthData: &authData, AuthService: model.UserAuthServiceKeycloak}
 
 		s.client.
 			EXPECT().
@@ -3106,7 +3106,7 @@ func (s *MmctlUnitTestSuite) TestUserEditAuthdataCmd() {
 
 		err := userEditAuthdataCmdF(s.client, &command, []string{userArg, newAuthdata})
 
-		s.Require().EqualError(err, "cannot clear authdata as the user is using gitlab to log in")
+		s.Require().EqualError(err, "cannot clear authdata as the user is using keycloak to log in")
 		s.Require().Len(printer.GetLines(), 0)
 		s.Require().Len(printer.GetErrorLines(), 0)
 	})

@@ -416,7 +416,7 @@ const defaultServerConfig: AdminConfig = {
         AllowCustomThemes: true,
         AllowedThemes: [],
     },
-    GitLabSettings: {
+    KeycloakSettings: {
         Enable: false,
         Secret: '',
         Id: '',

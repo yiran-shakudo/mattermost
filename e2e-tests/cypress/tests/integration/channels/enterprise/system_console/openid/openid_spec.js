@@ -84,27 +84,27 @@ describe('System Console OpenId Connect', () => {
         verifyOAuthLogin('Google', '', Cypress.config('baseUrl') + '/oauth/google/login');
     });
 
-    it('MM-T3621 - Set to Gitlab OpenId', () => {
+    it('MM-T3621 - Set to Keycloak OpenId', () => {
         cy.findByRole('link', {name: OPENID_LINK_NAME}).click();
 
         // # Click the OpenId header dropdown
         cy.wait(TIMEOUTS.FIVE_SEC);
-        cy.findByLabelText(SERVICE_PROVIDER_LABEL).select('gitlab').wait(TIMEOUTS.ONE_SEC);
+        cy.findByLabelText(SERVICE_PROVIDER_LABEL).select('keycloak').wait(TIMEOUTS.ONE_SEC);
 
-        cy.findByLabelText('GitLab Site URL:').clear().type('https://gitlab.com');
-        cy.findByLabelText(CLIENT_ID_LABEL).clear().type('GitlabId');
-        cy.findByLabelText(CLIENT_SECRET_LABEL).clear().type('GitlabSecret');
+        cy.findByLabelText('Keycloak Site URL:').clear().type('https://keycloak.com');
+        cy.findByLabelText(CLIENT_ID_LABEL).clear().type('KeycloakId');
+        cy.findByLabelText(CLIENT_SECRET_LABEL).clear().type('KeycloakSecret');
 
         cy.findByRole('button', {name: SAVE_BUTTON_NAME}).click().wait(TIMEOUTS.ONE_SEC);
 
         // * Get config from API
         cy.apiGetConfig().then(({config}) => {
-            expect(config.GitLabSettings.Secret).to.equal(FAKE_SETTING);
-            expect(config.GitLabSettings.Id).to.equal('GitlabId');
-            expect(config.GitLabSettings.DiscoveryEndpoint).to.equal('https://gitlab.com/.well-known/openid-configuration');
+            expect(config.KeycloakSettings.Secret).to.equal(FAKE_SETTING);
+            expect(config.KeycloakSettings.Id).to.equal('KeycloakId');
+            expect(config.KeycloakSettings.DiscoveryEndpoint).to.equal('https://keycloak.com/.well-known/openid-configuration');
         });
 
-        verifyOAuthLogin('GitLab', '', Cypress.config('baseUrl') + '/oauth/gitlab/login');
+        verifyOAuthLogin('Keycloak', '', Cypress.config('baseUrl') + '/oauth/keycloak/login');
     });
 
     it('MM-T3622 - Set to Exchange OpenId', () => {

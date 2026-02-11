@@ -1216,8 +1216,8 @@
     "translation": "Ei voitu asettaa käyttäjän tilaa. Tuntematon käyttäjän tila."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "GitLabin palveluehdot ovat muuttuneet. Mene osoitteeseen gitlab.com ja hyväksy ne, ja yritä sitten kirjautua Mattermostiin uudestaan."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Keycloakin palveluehdot ovat muuttuneet. Mene osoitteeseen keycloak.com ja hyväksy ne, ja yritä sitten kirjautua Mattermostiin uudestaan."
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",

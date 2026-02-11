@@ -1520,8 +1520,8 @@
     "translation": "Не ўдалося атрымаць спіс карыстальнікаў, некарэктны крытэрый сартавання."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Умовы прадастаўлення паслуг GitLab абноўлены. Калі ласка, зайдзіце на gitlab.com, каб прыняць іх, а затым паспрабуйце зноў увайсці ў Mattermost."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Умовы прадастаўлення паслуг Keycloak абноўлены. Калі ласка, зайдзіце на keycloak.com, каб прыняць іх, а затым паспрабуйце зноў увайсці ў Mattermost."
   },
   {
     "id": "model.user_access_token.is_valid.token.app_error",

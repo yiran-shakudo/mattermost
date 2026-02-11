@@ -40,7 +40,7 @@ describe('components/user_settings/display/UserSettingsDisplay', () => {
         canUseAccessTokens: true,
         enableOAuthServiceProvider: false,
         allowedToSwitchToEmail: true,
-        enableSignUpWithGitLab: false,
+        enableSignUpWithKeycloak: false,
         enableSignUpWithGoogle: true,
         enableSignUpWithOpenId: false,
         enableLdap: false,
@@ -61,8 +61,8 @@ describe('components/user_settings/display/UserSettingsDisplay', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    test('should match snapshot, enable gitlab', () => {
-        const props = {...requiredProps, enableSignUpWithGoogle: false, enableSaml: false, enableSignUpWithGitLab: true};
+    test('should match snapshot, enable keycloak', () => {
+        const props = {...requiredProps, enableSignUpWithGoogle: false, enableSaml: false, enableSignUpWithKeycloak: true};
 
         const wrapper = shallow<SecurityTab>(<SecurityTab {...props}/>);
         expect(wrapper).toMatchSnapshot();

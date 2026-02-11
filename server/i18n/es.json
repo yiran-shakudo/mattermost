@@ -4400,8 +4400,8 @@
     "translation": "No se puede establecer la conexión WebSocket al servidor."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Los Términos de Servicio de GitLab se han actualizado. Por favor, visita {{.URL}} para aceptarlos y, a continuación, intenta iniciar sesión en Mattermost nuevamente."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Los Términos de Servicio de Keycloak se han actualizado. Por favor, visita {{.URL}} para aceptarlos y, a continuación, intenta iniciar sesión en Mattermost nuevamente."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",

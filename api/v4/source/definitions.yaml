@@ -789,7 +789,7 @@ components:
           description: Service-specific authentication data
           type: string
         auth_service:
-          description: The authentication service such as "email", "gitlab", or "ldap"
+          description: The authentication service such as "email", "keycloak", or "ldap"
           type: string
       required:
         - auth_data
@@ -1702,7 +1702,7 @@ components:
               type: boolean
             SupportEmail:
               type: string
-        GitLabSettings:
+        KeycloakSettings:
           type: object
           properties:
             Enable:
@@ -2182,7 +2182,7 @@ components:
               type: boolean
             SupportEmail:
               type: boolean
-        GitLabSettings:
+        KeycloakSettings:
           type: object
           properties:
             Enable:

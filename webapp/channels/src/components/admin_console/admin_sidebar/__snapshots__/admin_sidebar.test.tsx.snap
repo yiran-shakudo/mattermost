@@ -817,9 +817,9 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -835,8 +835,8 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />
@@ -1893,9 +1893,9 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -1911,8 +1911,8 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />
@@ -2967,9 +2967,9 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -2985,8 +2985,8 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />
@@ -3963,9 +3963,9 @@ exports[`components/AdminSidebar should match snapshot with license with profess
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -3981,8 +3981,8 @@ exports[`components/AdminSidebar should match snapshot with license with profess
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />
@@ -4937,9 +4937,9 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -4955,8 +4955,8 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />
@@ -5950,9 +5950,9 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -5968,8 +5968,8 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />
@@ -6924,9 +6924,9 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -6942,8 +6942,8 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />
@@ -8784,9 +8784,9 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.gitlab_feature_discovery"
-              key="authentication.gitlab_feature_discovery"
-              name="authentication/gitlab"
+              definitionKey="authentication.keycloak_feature_discovery"
+              key="authentication.keycloak_feature_discovery"
+              name="authentication/keycloak"
               restrictedIndicator={
                 <RestrictedIndicator
                   blocked={true}
@@ -8802,8 +8802,8 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
               }
               title={
                 <Memo(MemoizedFormattedMessage)
-                  defaultMessage="GitLab"
-                  id="admin.sidebar.gitlab"
+                  defaultMessage="Keycloak"
+                  id="admin.sidebar.keycloak"
                 />
               }
             />

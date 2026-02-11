@@ -21,7 +21,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	oauthgitlab "github.com/mattermost/mattermost/server/v8/channels/app/oauthproviders/gitlab"
+	oauthkeycloak "github.com/mattermost/mattermost/server/v8/channels/app/oauthproviders/keycloak"
 	"github.com/mattermost/mattermost/server/v8/channels/store"
 	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
 	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
@@ -45,15 +45,15 @@ func TestCreateOAuthUser(t *testing.T) {
 	th := Setup(t).InitBasic(t)
 
 	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.GitLabSettings.Enable = true
+		*cfg.KeycloakSettings.Enable = true
 	})
 
 	t.Run("create user successfully", func(t *testing.T) {
-		glUser := oauthgitlab.GitLabUser{Id: 42, Username: "o" + model.NewId(), Email: model.NewId() + "@simulator.amazonses.com", Name: "Joram Wilander"}
+		glUser := oauthkeycloak.KeycloakUser{Id: 42, Username: "o" + model.NewId(), Email: model.NewId() + "@simulator.amazonses.com", Name: "Joram Wilander"}
 		js, jsonErr := json.Marshal(glUser)
 		require.NoError(t, jsonErr)
 
-		user, err := th.App.CreateOAuthUser(th.Context, model.UserAuthServiceGitlab, bytes.NewReader(js), "", "", nil)
+		user, err := th.App.CreateOAuthUser(th.Context, model.UserAuthServiceKeycloak, bytes.NewReader(js), "", "", nil)
 		require.Nil(t, err)
 
 		require.Equal(t, glUser.Username, user.Username, "usernames didn't match")
@@ -92,7 +92,7 @@ func TestCreateOAuthUser(t *testing.T) {
 
 	t.Run("user creation disabled", func(t *testing.T) {
 		*th.App.Config().TeamSettings.EnableUserCreation = false
-		_, err := th.App.CreateOAuthUser(th.Context, model.UserAuthServiceGitlab, strings.NewReader("{}"), "", "", nil)
+		_, err := th.App.CreateOAuthUser(th.Context, model.UserAuthServiceKeycloak, strings.NewReader("{}"), "", "", nil)
 		require.NotNil(t, err, "should have failed - user creation disabled")
 	})
 }
@@ -428,9 +428,9 @@ func TestUpdateOAuthUserAttrs(t *testing.T) {
 	id := model.NewId()
 	id2 := model.NewId()
 	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.GitLabSettings.Enable = true
+		*cfg.KeycloakSettings.Enable = true
 	})
-	gitlabProvider := einterfaces.GetOAuthProvider("gitlab")
+	keycloakProvider := einterfaces.GetOAuthProvider("keycloak")
 
 	username := "user" + id
 	username2 := "user" + id2
@@ -439,77 +439,77 @@ func TestUpdateOAuthUserAttrs(t *testing.T) {
 	email2 := "user" + id2 + "@nowhere.com"
 
 	var user, user2 *model.User
-	var gitlabUserObj oauthgitlab.GitLabUser
-	user, gitlabUserObj = createGitlabUser(t, th.App, th.Context, 1, username, email)
-	user2, _ = createGitlabUser(t, th.App, th.Context, 2, username2, email2)
+	var keycloakUserObj oauthkeycloak.KeycloakUser
+	user, keycloakUserObj = createKeycloakUser(t, th.App, th.Context, 1, username, email)
+	user2, _ = createKeycloakUser(t, th.App, th.Context, 2, username2, email2)
 
 	t.Run("UpdateUsername", func(t *testing.T) {
 		t.Run("NoExistingUserWithSameUsername", func(t *testing.T) {
-			gitlabUserObj.Username = "updateduser" + model.NewId()
-			gitlabUser := getGitlabUserPayload(gitlabUserObj, t)
-			data := bytes.NewReader(gitlabUser)
+			keycloakUserObj.Username = "updateduser" + model.NewId()
+			keycloakUser := getKeycloakUserPayload(keycloakUserObj, t)
+			data := bytes.NewReader(keycloakUser)
 
 			user = getUserFromDB(th.App, user.Id, t)
-			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, gitlabProvider, "gitlab", nil)
+			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, keycloakProvider, "keycloak", nil)
 			require.Nil(t, appErr)
 			user = getUserFromDB(th.App, user.Id, t)
 
-			require.Equal(t, gitlabUserObj.Username, user.Username, "user's username is not updated")
+			require.Equal(t, keycloakUserObj.Username, user.Username, "user's username is not updated")
 		})
 
 		t.Run("ExistinguserWithSameUsername", func(t *testing.T) {
-			gitlabUserObj.Username = user2.Username
+			keycloakUserObj.Username = user2.Username
 
-			gitlabUser := getGitlabUserPayload(gitlabUserObj, t)
-			data := bytes.NewReader(gitlabUser)
+			keycloakUser := getKeycloakUserPayload(keycloakUserObj, t)
+			data := bytes.NewReader(keycloakUser)
 
 			user = getUserFromDB(th.App, user.Id, t)
-			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, gitlabProvider, "gitlab", nil)
+			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, keycloakProvider, "keycloak", nil)
 			require.Nil(t, appErr)
 			user = getUserFromDB(th.App, user.Id, t)
 
-			require.NotEqual(t, gitlabUserObj.Username, user.Username, "user's username is updated though there already exists another user with the same username")
+			require.NotEqual(t, keycloakUserObj.Username, user.Username, "user's username is updated though there already exists another user with the same username")
 		})
 	})
 
 	t.Run("UpdateEmail", func(t *testing.T) {
 		t.Run("NoExistingUserWithSameEmail", func(t *testing.T) {
-			gitlabUserObj.Email = "newuser" + model.NewId() + "@nowhere.com"
-			gitlabUser := getGitlabUserPayload(gitlabUserObj, t)
-			data := bytes.NewReader(gitlabUser)
+			keycloakUserObj.Email = "newuser" + model.NewId() + "@nowhere.com"
+			keycloakUser := getKeycloakUserPayload(keycloakUserObj, t)
+			data := bytes.NewReader(keycloakUser)
 
 			user = getUserFromDB(th.App, user.Id, t)
-			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, gitlabProvider, "gitlab", nil)
+			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, keycloakProvider, "keycloak", nil)
 			require.Nil(t, appErr)
 			user = getUserFromDB(th.App, user.Id, t)
 
-			require.Equal(t, gitlabUserObj.Email, user.Email, "user's email is not updated")
+			require.Equal(t, keycloakUserObj.Email, user.Email, "user's email is not updated")
 
 			require.True(t, user.EmailVerified, "user's email should have been verified")
 		})
 
 		t.Run("ExistingUserWithSameEmail", func(t *testing.T) {
-			gitlabUserObj.Email = user2.Email
+			keycloakUserObj.Email = user2.Email
 
-			gitlabUser := getGitlabUserPayload(gitlabUserObj, t)
-			data := bytes.NewReader(gitlabUser)
+			keycloakUser := getKeycloakUserPayload(keycloakUserObj, t)
+			data := bytes.NewReader(keycloakUser)
 
 			user = getUserFromDB(th.App, user.Id, t)
-			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, gitlabProvider, "gitlab", nil)
+			appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, keycloakProvider, "keycloak", nil)
 			require.Nil(t, appErr)
 			user = getUserFromDB(th.App, user.Id, t)
 
-			require.NotEqual(t, gitlabUserObj.Email, user.Email, "user's email is updated though there already exists another user with the same email")
+			require.NotEqual(t, keycloakUserObj.Email, user.Email, "user's email is updated though there already exists another user with the same email")
 		})
 	})
 
 	t.Run("UpdateFirstName", func(t *testing.T) {
-		gitlabUserObj.Name = "Updated User"
-		gitlabUser := getGitlabUserPayload(gitlabUserObj, t)
-		data := bytes.NewReader(gitlabUser)
+		keycloakUserObj.Name = "Updated User"
+		keycloakUser := getKeycloakUserPayload(keycloakUserObj, t)
+		data := bytes.NewReader(keycloakUser)
 
 		user = getUserFromDB(th.App, user.Id, t)
-		appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, gitlabProvider, "gitlab", nil)
+		appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, keycloakProvider, "keycloak", nil)
 		require.Nil(t, appErr)
 		user = getUserFromDB(th.App, user.Id, t)
 
@@ -517,12 +517,12 @@ func TestUpdateOAuthUserAttrs(t *testing.T) {
 	})
 
 	t.Run("UpdateLastName", func(t *testing.T) {
-		gitlabUserObj.Name = "Updated Lastname"
-		gitlabUser := getGitlabUserPayload(gitlabUserObj, t)
-		data := bytes.NewReader(gitlabUser)
+		keycloakUserObj.Name = "Updated Lastname"
+		keycloakUser := getKeycloakUserPayload(keycloakUserObj, t)
+		data := bytes.NewReader(keycloakUser)
 
 		user = getUserFromDB(th.App, user.Id, t)
-		appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, gitlabProvider, "gitlab", nil)
+		appErr := th.App.UpdateOAuthUserAttrs(th.Context, data, user, keycloakProvider, "keycloak", nil)
 		require.Nil(t, appErr)
 		user = getUserFromDB(th.App, user.Id, t)
 
@@ -728,26 +728,26 @@ func getUserFromDB(a *App, id string, t *testing.T) *model.User {
 	return user
 }
 
-func getGitlabUserPayload(gitlabUser oauthgitlab.GitLabUser, t *testing.T) []byte {
+func getKeycloakUserPayload(keycloakUser oauthkeycloak.KeycloakUser, t *testing.T) []byte {
 	var payload []byte
 	var err error
-	payload, err = json.Marshal(gitlabUser)
-	require.NoError(t, err, "Serialization of gitlab user to json failed", err)
+	payload, err = json.Marshal(keycloakUser)
+	require.NoError(t, err, "Serialization of keycloak user to json failed", err)
 
 	return payload
 }
 
-func createGitlabUser(t *testing.T, a *App, rctx request.CTX, id int64, username string, email string) (*model.User, oauthgitlab.GitLabUser) {
-	gitlabUserObj := oauthgitlab.GitLabUser{Id: id, Username: username, Login: "user1", Email: email, Name: "Test User"}
-	gitlabUser := getGitlabUserPayload(gitlabUserObj, t)
+func createKeycloakUser(t *testing.T, a *App, rctx request.CTX, id int64, username string, email string) (*model.User, oauthkeycloak.KeycloakUser) {
+	keycloakUserObj := oauthkeycloak.KeycloakUser{Id: id, Username: username, Login: "user1", Email: email, Name: "Test User"}
+	keycloakUser := getKeycloakUserPayload(keycloakUserObj, t)
 
 	var user *model.User
 	var err *model.AppError
 
-	user, err = a.CreateOAuthUser(rctx, "gitlab", bytes.NewReader(gitlabUser), "", "", nil)
+	user, err = a.CreateOAuthUser(rctx, "keycloak", bytes.NewReader(keycloakUser), "", "", nil)
 	require.Nil(t, err, "unable to create the user", err)
 
-	return user, gitlabUserObj
+	return user, keycloakUserObj
 }
 
 func TestGetUsersByStatus(t *testing.T) {

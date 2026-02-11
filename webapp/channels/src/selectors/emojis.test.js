@@ -72,7 +72,7 @@ describe('getRecentEmojisData', () => {
             {name: 'strawberry', usageCount: 1},
             {name: 'flag-au', usageCount: 1},
             {name: 'kappa', usageCount: 1},
-            {name: 'gitlab', usageCount: 1},
+            {name: 'keycloak', usageCount: 1},
             {name: 'thanks', usageCount: 1},
         ];
         const state = mergeObjects(baseState, {
@@ -80,7 +80,7 @@ describe('getRecentEmojisData', () => {
                 emojis: {
                     customEmojis: {
                         kappa: TestHelper.getCustomEmojiMock({name: 'kappa'}),
-                        gitlab: TestHelper.getCustomEmojiMock({name: 'gitlab'}),
+                        keycloak: TestHelper.getCustomEmojiMock({name: 'keycloak'}),
                         thanks: TestHelper.getCustomEmojiMock({name: 'thanks'}),
                     },
                 },
@@ -98,7 +98,7 @@ describe('getRecentEmojisData', () => {
             {name: 'strawberry', usageCount: 1},
             {name: 'flag-au', usageCount: 1},
             {name: 'kappa', usageCount: 1},
-            {name: 'gitlab', usageCount: 1},
+            {name: 'keycloak', usageCount: 1},
             {name: 'thanks', usageCount: 1},
         ];
         const state = mergeObjects(baseState, {

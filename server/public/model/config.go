@@ -47,7 +47,7 @@ const (
 	PasswordMaximumLength = 72
 	PasswordMinimumLength = 5
 
-	ServiceGitlab = "gitlab"
+	ServiceKeycloak = "keycloak"
 
 	ServiceGoogle    = "google"
 	ServiceOffice365 = "office365"
@@ -3962,7 +3962,7 @@ type Config struct {
 	SupportSettings             SupportSettings
 	AnnouncementSettings        AnnouncementSettings
 	ThemeSettings               ThemeSettings
-	GitLabSettings              SSOSettings
+	KeycloakSettings              SSOSettings
 	GoogleSettings              SSOSettings
 	Office365Settings           Office365Settings
 	OpenIdSettings              SSOSettings
@@ -4028,8 +4028,8 @@ func (o *Config) ToJSONFiltered(tagType, tagValue string) ([]byte, error) {
 
 func (o *Config) GetSSOService(service string) *SSOSettings {
 	switch service {
-	case ServiceGitlab:
-		return &o.GitLabSettings
+	case ServiceKeycloak:
+		return &o.KeycloakSettings
 	case ServiceGoogle:
 		return &o.GoogleSettings
 	case ServiceOffice365:
@@ -4072,7 +4072,7 @@ func (o *Config) SetDefaults() {
 	o.PrivacySettings.setDefaults()
 	o.Office365Settings.setDefaults()
 	o.Office365Settings.setDefaults()
-	o.GitLabSettings.setDefaults("", "", "", "", "")
+	o.KeycloakSettings.setDefaults("", "", "", "", "")
 	o.GoogleSettings.setDefaults(GoogleSettingsDefaultScope, GoogleSettingsDefaultAuthEndpoint, GoogleSettingsDefaultTokenEndpoint, GoogleSettingsDefaultUserAPIEndpoint, "")
 	o.OpenIdSettings.setDefaults(OpenidSettingsDefaultScope, "", "", "", "#145DBF")
 	o.ServiceSettings.SetDefaults(isUpdate)
@@ -5001,8 +5001,8 @@ func (o *Config) Sanitize(pluginManifests []*Manifest, opts *SanitizeOptions) {
 		*o.EmailSettings.SMTPPassword = FakeSetting
 	}
 
-	if o.GitLabSettings.Secret != nil && *o.GitLabSettings.Secret != "" {
-		*o.GitLabSettings.Secret = FakeSetting
+	if o.KeycloakSettings.Secret != nil && *o.KeycloakSettings.Secret != "" {
+		*o.KeycloakSettings.Secret = FakeSetting
 	}
 
 	if o.GoogleSettings.Secret != nil && *o.GoogleSettings.Secret != "" {

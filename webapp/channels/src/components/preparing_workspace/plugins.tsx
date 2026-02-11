@@ -7,7 +7,7 @@ import {CSSTransition} from 'react-transition-group';
 
 import MultiSelectCards from 'components/common/multi_select_cards';
 import GithubSVG from 'components/common/svg_images_components/github_svg';
-import GitlabSVG from 'components/common/svg_images_components/gitlab_svg';
+import KeycloakSVG from 'components/common/svg_images_components/keycloak_svg';
 import JiraSVG from 'components/common/svg_images_components/jira_svg';
 import ServiceNowSVG from 'components/common/svg_images_components/servicenow_svg';
 import ZoomSVG from 'components/common/svg_images_components/zoom_svg';
@@ -95,17 +95,17 @@ const Plugins = (props: Props) => {
                                     }),
                                 },
                                 {
-                                    onClick: () => props.setOption('gitlab'),
-                                    icon: <GitlabSVG/>,
-                                    id: 'onboarding_wizard.plugins.gitlab',
+                                    onClick: () => props.setOption('keycloak'),
+                                    icon: <KeycloakSVG/>,
+                                    id: 'onboarding_wizard.plugins.keycloak',
                                     buttonText: formatMessage({
-                                        id: 'onboarding_wizard.plugins.gitlab',
-                                        defaultMessage: 'GitLab',
+                                        id: 'onboarding_wizard.plugins.keycloak',
+                                        defaultMessage: 'Keycloak',
                                     }),
-                                    checked: props.options.gitlab,
+                                    checked: props.options.keycloak,
                                     tooltip: formatMessage({
-                                        id: 'onboarding_wizard.plugins.gitlab.tooltip',
-                                        defaultMessage: 'GitLab tooltip',
+                                        id: 'onboarding_wizard.plugins.keycloak.tooltip',
+                                        defaultMessage: 'Keycloak tooltip',
                                     }),
                                 },
                                 {

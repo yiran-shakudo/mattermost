@@ -4,5 +4,5 @@
 package model
 
 const (
-	UserAuthServiceGitlab = "gitlab"
+	UserAuthServiceKeycloak = "keycloak"
 )

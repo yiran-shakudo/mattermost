@@ -53,11 +53,11 @@ export const githubPluginOld = {
     url: 'https://github.com/mattermost/mattermost-plugin-github/releases/download/v1.0.0/github-1.0.0.tar.gz',
 };
 
-export const gitlabPlugin = {
-    id: 'com.github.manland.mattermost-plugin-gitlab',
+export const keycloakPlugin = {
+    id: 'com.github.manland.mattermost-plugin-keycloak',
     version: '1.3.0',
-    url: 'https://github.com/mattermost/mattermost-plugin-gitlab/releases/download/v1.3.0/com.github.manland.mattermost-plugin-gitlab-1.3.0.tar.gz',
-    filename: 'com.github.manland.mattermost-plugin-gitlab-1.3.0.tar.gz',
+    url: 'https://github.com/mattermost/mattermost-plugin-keycloak/releases/download/v1.3.0/com.github.manland.mattermost-plugin-keycloak-1.3.0.tar.gz',
+    filename: 'com.github.manland.mattermost-plugin-keycloak-1.3.0.tar.gz',
 };
 
 export const jiraPlugin = {

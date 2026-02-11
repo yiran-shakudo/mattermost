@@ -77,7 +77,7 @@ const ContactSalesCard = (props: Props) => {
             description = (
                 <FormattedMessage
                     id='admin.billing.subscription.privateCloudCard.cloudFree.description'
-                    defaultMessage='Optimize your processes with Guest Accounts, Office365 suite integrations, GitLab SSO and advanced permissions.'
+                    defaultMessage='Optimize your processes with Guest Accounts, Office365 suite integrations, Keycloak SSO and advanced permissions.'
                 />
             );
             break;

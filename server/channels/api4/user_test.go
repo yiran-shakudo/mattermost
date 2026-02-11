@@ -33,7 +33,7 @@ import (
 	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
 	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
 
-	_ "github.com/mattermost/mattermost/server/v8/channels/app/oauthproviders/gitlab"
+	_ "github.com/mattermost/mattermost/server/v8/channels/app/oauthproviders/keycloak"
 )
 
 func TestCreateUser(t *testing.T) {
@@ -4538,14 +4538,14 @@ func TestSwitchAccount(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)
 
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.Enable = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.Enable = true })
 
 	_, err := th.Client.Logout(context.Background())
 	require.NoError(t, err)
 
 	sr := &model.SwitchRequest{
 		CurrentService: model.UserAuthServiceEmail,
-		NewService:     model.UserAuthServiceGitlab,
+		NewService:     model.UserAuthServiceKeycloak,
 		Email:          th.BasicUser.Email,
 		Password:       th.BasicUser.Password,
 	}
@@ -4560,7 +4560,7 @@ func TestSwitchAccount(t *testing.T) {
 
 	sr = &model.SwitchRequest{
 		CurrentService: model.UserAuthServiceEmail,
-		NewService:     model.UserAuthServiceGitlab,
+		NewService:     model.UserAuthServiceKeycloak,
 	}
 
 	_, resp, err := th.Client.SwitchAccountType(context.Background(), sr)
@@ -4603,12 +4603,12 @@ func TestSwitchAccount(t *testing.T) {
 	th.LoginBasic(t)
 
 	fakeAuthData := model.NewId()
-	_, appErr := th.App.Srv().Store().User().UpdateAuthData(th.BasicUser.Id, model.UserAuthServiceGitlab, &fakeAuthData, th.BasicUser.Email, true)
+	_, appErr := th.App.Srv().Store().User().UpdateAuthData(th.BasicUser.Id, model.UserAuthServiceKeycloak, &fakeAuthData, th.BasicUser.Email, true)
 	require.NoError(t, appErr)
 
-	t.Run("From GitLab to Email", func(t *testing.T) {
+	t.Run("From Keycloak to Email", func(t *testing.T) {
 		sr = &model.SwitchRequest{
-			CurrentService: model.UserAuthServiceGitlab,
+			CurrentService: model.UserAuthServiceKeycloak,
 			NewService:     model.UserAuthServiceEmail,
 			Email:          th.BasicUser.Email,
 			NewPassword:    th.BasicUser.Password,
@@ -4650,7 +4650,7 @@ func TestSwitchAccount(t *testing.T) {
 		require.NoError(t, err)
 
 		t.Cleanup(func() {
-			_, err = th.App.Srv().Store().User().UpdateAuthData(th.BasicUser.Id, model.UserAuthServiceGitlab, &fakeAuthData, th.BasicUser.Email, true)
+			_, err = th.App.Srv().Store().User().UpdateAuthData(th.BasicUser.Id, model.UserAuthServiceKeycloak, &fakeAuthData, th.BasicUser.Email, true)
 			require.NoError(t, err)
 		})
 
@@ -4692,7 +4692,7 @@ func TestSwitchAccount(t *testing.T) {
 	})
 
 	sr = &model.SwitchRequest{
-		CurrentService: model.UserAuthServiceGitlab,
+		CurrentService: model.UserAuthServiceKeycloak,
 		NewService:     model.UserAuthServiceEmail,
 		Email:          th.BasicUser.Email,
 		NewPassword:    th.BasicUser.Password,
@@ -4711,7 +4711,7 @@ func TestSwitchAccount(t *testing.T) {
 	require.NoError(t, err)
 
 	sr = &model.SwitchRequest{
-		CurrentService: model.UserAuthServiceGitlab,
+		CurrentService: model.UserAuthServiceKeycloak,
 		NewService:     model.ServiceGoogle,
 	}
 
@@ -4721,7 +4721,7 @@ func TestSwitchAccount(t *testing.T) {
 
 	sr = &model.SwitchRequest{
 		CurrentService: model.UserAuthServiceEmail,
-		NewService:     model.UserAuthServiceGitlab,
+		NewService:     model.UserAuthServiceKeycloak,
 		Password:       th.BasicUser.Password,
 	}
 
@@ -4731,7 +4731,7 @@ func TestSwitchAccount(t *testing.T) {
 
 	sr = &model.SwitchRequest{
 		CurrentService: model.UserAuthServiceEmail,
-		NewService:     model.UserAuthServiceGitlab,
+		NewService:     model.UserAuthServiceKeycloak,
 		Email:          th.BasicUser.Email,
 	}
 
@@ -4740,7 +4740,7 @@ func TestSwitchAccount(t *testing.T) {
 	CheckUnauthorizedStatus(t, resp)
 
 	sr = &model.SwitchRequest{
-		CurrentService: model.UserAuthServiceGitlab,
+		CurrentService: model.UserAuthServiceKeycloak,
 		NewService:     model.UserAuthServiceEmail,
 		Email:          th.BasicUser.Email,
 		NewPassword:    th.BasicUser.Password,
@@ -8372,16 +8372,16 @@ func TestLoginWithDesktopToken(t *testing.T) {
 	})
 
 	t.Run("login OAuth User with desktop token", func(t *testing.T) {
-		gitlabUser := th.CreateUserWithAuth(t, model.UserAuthServiceGitlab)
+		keycloakUser := th.CreateUserWithAuth(t, model.UserAuthServiceKeycloak)
 
-		token, appErr := th.App.GenerateAndSaveDesktopToken(time.Now().Unix(), gitlabUser)
+		token, appErr := th.App.GenerateAndSaveDesktopToken(time.Now().Unix(), keycloakUser)
 		assert.Nil(t, appErr)
 
 		user, _, err := th.Client.LoginWithDesktopToken(context.Background(), *token, "")
 		require.NoError(t, err)
-		assert.Equal(t, gitlabUser.Id, user.Id)
+		assert.Equal(t, keycloakUser.Id, user.Id)
 
-		sessions, _, err := th.SystemAdminClient.GetSessions(context.Background(), gitlabUser.Id, "")
+		sessions, _, err := th.SystemAdminClient.GetSessions(context.Background(), keycloakUser.Id, "")
 		require.NoError(t, err)
 
 		assert.Len(t, sessions, 1)

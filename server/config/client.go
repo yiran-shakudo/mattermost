@@ -411,9 +411,9 @@ func GenerateLimitedClientConfig(c *model.Config, telemetryID string, license *m
 			props["EnableSignUpWithOpenId"] = strconv.FormatBool(*c.OpenIdSettings.Enable)
 			props["OpenIdButtonColor"] = *c.OpenIdSettings.ButtonColor
 			props["OpenIdButtonText"] = *c.OpenIdSettings.ButtonText
-			props["EnableSignUpWithGitLab"] = strconv.FormatBool(*c.GitLabSettings.Enable)
-			props["GitLabButtonColor"] = *c.GitLabSettings.ButtonColor
-			props["GitLabButtonText"] = *c.GitLabSettings.ButtonText
+			props["EnableSignUpWithKeycloak"] = strconv.FormatBool(*c.KeycloakSettings.Enable)
+			props["KeycloakButtonColor"] = *c.KeycloakSettings.ButtonColor
+			props["KeycloakButtonText"] = *c.KeycloakSettings.ButtonText
 		}
 
 		if model.MinimumEnterpriseLicense(license) {

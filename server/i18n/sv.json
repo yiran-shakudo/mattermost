@@ -236,8 +236,8 @@
     "translation": "Kunde inte hitta användaren. felaktiga sorteringsinställningar."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab's användningsvillkor har uppdaterats. Gå till {{.URL}} för att acceptera dem och logga sedan in i Mattermost igen."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Keycloak's användningsvillkor har uppdaterats. Gå till {{.URL}} för att acceptera dem och logga sedan in i Mattermost igen."
   },
   {
     "id": "model.group_syncable.syncable_id.app_error",

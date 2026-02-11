@@ -281,9 +281,9 @@ func testUserStoreUpdate(t *testing.T, rctx request.CTX, ss store.Store) {
 		assert.True(t, userUpdate.New.EmailVerified)
 	})
 
-	t.Run("gitlab user", func(t *testing.T) {
+	t.Run("keycloak user", func(t *testing.T) {
 		u3 := &model.User{
-			AuthService:   model.UserAuthServiceGitlab,
+			AuthService:   model.UserAuthServiceKeycloak,
 			Email:         MakeEmail(),
 			EmailVerified: true,
 		}
@@ -2263,7 +2263,7 @@ func testUserStoreGetForLogin(t *testing.T, rctx request.CTX, ss store.Store) {
 	u1, err := ss.User().Save(rctx, &model.User{
 		Email:       MakeEmail(),
 		Username:    "u1" + model.NewId(),
-		AuthService: model.UserAuthServiceGitlab,
+		AuthService: model.UserAuthServiceKeycloak,
 		AuthData:    &auth,
 	})
 

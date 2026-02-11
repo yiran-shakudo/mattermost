@@ -40,7 +40,7 @@ import Markdown from 'components/markdown';
 import SaveButton from 'components/save_button';
 import EntraIdIcon from 'components/widgets/icons/entra_id_icon';
 import LockIcon from 'components/widgets/icons/lock_icon';
-import LoginGitlabIcon from 'components/widgets/icons/login_gitlab_icon';
+import LoginKeycloakIcon from 'components/widgets/icons/login_keycloak_icon';
 import LoginGoogleIcon from 'components/widgets/icons/login_google_icon';
 import LoginOpenIDIcon from 'components/widgets/icons/login_openid_icon';
 import CheckInput from 'components/widgets/inputs/check';
@@ -83,7 +83,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
         EnableUserCreation,
         NoAccounts,
         EnableSignUpWithEmail,
-        EnableSignUpWithGitLab,
+        EnableSignUpWithKeycloak,
         EnableSignUpWithGoogle,
         EnableSignUpWithOffice365,
         EnableSignUpWithOpenId,
@@ -93,8 +93,8 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
         LdapLoginFieldName,
         SiteName,
         CustomDescriptionText,
-        GitLabButtonText,
-        GitLabButtonColor,
+        KeycloakButtonText,
+        KeycloakButtonColor,
         OpenIdButtonText,
         OpenIdButtonColor,
         EnableCustomBrand,
@@ -116,7 +116,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
     const enableUserCreation = EnableUserCreation === 'true';
     const noAccounts = NoAccounts === 'true';
     const enableSignUpWithEmail = enableUserCreation && EnableSignUpWithEmail === 'true';
-    const enableSignUpWithGitLab = enableUserCreation && EnableSignUpWithGitLab === 'true';
+    const enableSignUpWithKeycloak = enableUserCreation && EnableSignUpWithKeycloak === 'true';
     const enableSignUpWithGoogle = enableUserCreation && EnableSignUpWithGoogle === 'true';
     const enableSignUpWithOffice365 = enableUserCreation && EnableSignUpWithOffice365 === 'true';
     const enableSignUpWithOpenId = enableUserCreation && EnableSignUpWithOpenId === 'true';
@@ -144,7 +144,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
 
     const cwsAvailability = useCWSAvailabilityCheck();
 
-    const enableExternalSignup = enableSignUpWithGitLab || enableSignUpWithOffice365 || enableSignUpWithGoogle || enableSignUpWithOpenId || enableLDAP || enableSAML;
+    const enableExternalSignup = enableSignUpWithKeycloak || enableSignUpWithOffice365 || enableSignUpWithGoogle || enableSignUpWithOpenId || enableLDAP || enableSAML;
     const hasError = Boolean(emailError || nameError || passwordError || serverError || alertBanner);
     const canSubmit = Boolean(email && name && password) && !hasError && !loading;
     const passwordConfig = useSelector(getPasswordConfig);
@@ -168,14 +168,14 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
             return externalLoginOptions;
         }
 
-        if (enableSignUpWithGitLab) {
-            const url = `${Client4.getOAuthRoute()}/gitlab/signup${search}`;
+        if (enableSignUpWithKeycloak) {
+            const url = `${Client4.getOAuthRoute()}/keycloak/signup${search}`;
             externalLoginOptions.push({
-                id: 'gitlab',
+                id: 'keycloak',
                 url,
-                icon: <LoginGitlabIcon/>,
-                label: GitLabButtonText || formatMessage({id: 'login.gitlab', defaultMessage: 'GitLab'}),
-                style: {color: GitLabButtonColor, borderColor: GitLabButtonColor},
+                icon: <LoginKeycloakIcon/>,
+                label: KeycloakButtonText || formatMessage({id: 'login.keycloak', defaultMessage: 'Keycloak'}),
+                style: {color: KeycloakButtonColor, borderColor: KeycloakButtonColor},
                 onClick: desktopExternalAuth(url),
             });
         }

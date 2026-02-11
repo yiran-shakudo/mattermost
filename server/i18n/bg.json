@@ -236,8 +236,8 @@
     "translation": "Невъзможно е да се получат потребителите, невалидни критерии за сортиране."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Общите условия на GitLab са актуализирани. Моля, отидете на gitlab.com, за да ги приемете и след това опитайте да влезете в Mattermost отново."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Общите условия на Keycloak са актуализирани. Моля, отидете на keycloak.com, за да ги приемете и след това опитайте да влезете в Mattermost отново."
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",

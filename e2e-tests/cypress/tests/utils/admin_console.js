@@ -271,9 +271,9 @@ export const adminConsoleNavigation = [
     },
     {
         type: ['team'],
-        header: 'GitLab',
-        sidebar: 'GitLab',
-        url: 'admin_console/authentication/gitlab',
+        header: 'Keycloak',
+        sidebar: 'Keycloak',
+        url: 'admin_console/authentication/keycloak',
     },
     {
         type: ['team', 'e20', 'cloud_enterprise'],

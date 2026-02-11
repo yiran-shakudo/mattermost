@@ -407,22 +407,22 @@ func TestMobileLoginWithOAuth(t *testing.T) {
 		AppContext: th.Context,
 		Logger:     th.TestLogger,
 		Params: &Params{
-			Service: "gitlab",
+			Service: "keycloak",
 		},
 	}
 
 	siteURL := "http://localhost:8065"
 	th.App.UpdateConfig(func(cfg *model.Config) {
 		*cfg.ServiceSettings.SiteURL = siteURL
-		*cfg.GitLabSettings.Enable = true
+		*cfg.KeycloakSettings.Enable = true
 	})
 
 	provider := &MattermostTestProvider{}
-	einterfaces.RegisterOAuthProvider(model.ServiceGitlab, provider)
+	einterfaces.RegisterOAuthProvider(model.ServiceKeycloak, provider)
 
 	t.Run("Should redirect to the SSO login page when valid URL Scheme is passed as redirect_to parameter", func(t *testing.T) {
 		responseWriter := httptest.NewRecorder()
-		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/gitlab/mobile_login?redirect_to="+url.QueryEscape("mmauth://"), nil)
+		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/keycloak/mobile_login?redirect_to="+url.QueryEscape("mmauth://"), nil)
 		require.NoError(t, err)
 		mobileLoginWithOAuth(c, responseWriter, request)
 		assert.Equal(t, responseWriter.Code, 302)
@@ -430,9 +430,9 @@ func TestMobileLoginWithOAuth(t *testing.T) {
 	})
 
 	t.Run("Should include SiteURL in the output when invalid URL Scheme is passed", func(t *testing.T) {
-		einterfaces.RegisterOAuthProvider(model.ServiceGitlab, provider)
+		einterfaces.RegisterOAuthProvider(model.ServiceKeycloak, provider)
 		responseWriter := httptest.NewRecorder()
-		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/gitlab/mobile_login?redirect_to="+url.QueryEscape("randomScheme://"), nil)
+		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/keycloak/mobile_login?redirect_to="+url.QueryEscape("randomScheme://"), nil)
 		require.NoError(t, err)
 		mobileLoginWithOAuth(c, responseWriter, request)
 		body := responseWriter.Body.String()
@@ -442,7 +442,7 @@ func TestMobileLoginWithOAuth(t *testing.T) {
 
 	t.Run("Should not include the redirect URL consisting of javascript protocol", func(t *testing.T) {
 		responseWriter := httptest.NewRecorder()
-		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/gitlab/mobile_login?redirect_to="+url.QueryEscape("javascript:alert('hello')"), nil)
+		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/keycloak/mobile_login?redirect_to="+url.QueryEscape("javascript:alert('hello')"), nil)
 		require.NoError(t, err)
 		mobileLoginWithOAuth(c, responseWriter, request)
 		body := responseWriter.Body.String()
@@ -452,7 +452,7 @@ func TestMobileLoginWithOAuth(t *testing.T) {
 
 	t.Run("Should not include the redirect URL consisting of javascript protocol in mixed case", func(t *testing.T) {
 		responseWriter := httptest.NewRecorder()
-		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/gitlab/mobile_login?redirect_to="+url.QueryEscape("JaVasCript:alert('hello')"), nil)
+		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/keycloak/mobile_login?redirect_to="+url.QueryEscape("JaVasCript:alert('hello')"), nil)
 		require.NoError(t, err)
 		mobileLoginWithOAuth(c, responseWriter, request)
 		body := responseWriter.Body.String()
@@ -469,52 +469,52 @@ func TestOAuthComplete(t *testing.T) {
 	th := Setup(t).InitBasic(t)
 	th.Login(t, apiClient, th.SystemAdminUser)
 
-	gitLabSettingsEnable := th.App.Config().GitLabSettings.Enable
-	gitLabSettingsAuthEndpoint := th.App.Config().GitLabSettings.AuthEndpoint
-	gitLabSettingsId := th.App.Config().GitLabSettings.Id
-	gitLabSettingsSecret := th.App.Config().GitLabSettings.Secret
-	gitLabSettingsTokenEndpoint := th.App.Config().GitLabSettings.TokenEndpoint
-	gitLabSettingsUserAPIEndpoint := th.App.Config().GitLabSettings.UserAPIEndpoint
+	keycloakSettingsEnable := th.App.Config().KeycloakSettings.Enable
+	keycloakSettingsAuthEndpoint := th.App.Config().KeycloakSettings.AuthEndpoint
+	keycloakSettingsId := th.App.Config().KeycloakSettings.Id
+	keycloakSettingsSecret := th.App.Config().KeycloakSettings.Secret
+	keycloakSettingsTokenEndpoint := th.App.Config().KeycloakSettings.TokenEndpoint
+	keycloakSettingsUserAPIEndpoint := th.App.Config().KeycloakSettings.UserAPIEndpoint
 	enableOAuthServiceProvider := th.App.Config().ServiceSettings.EnableOAuthServiceProvider
 	defer func() {
-		th.App.UpdateConfig(func(cfg *model.Config) { cfg.GitLabSettings.Enable = gitLabSettingsEnable })
-		th.App.UpdateConfig(func(cfg *model.Config) { cfg.GitLabSettings.AuthEndpoint = gitLabSettingsAuthEndpoint })
-		th.App.UpdateConfig(func(cfg *model.Config) { cfg.GitLabSettings.Id = gitLabSettingsId })
-		th.App.UpdateConfig(func(cfg *model.Config) { cfg.GitLabSettings.Secret = gitLabSettingsSecret })
-		th.App.UpdateConfig(func(cfg *model.Config) { cfg.GitLabSettings.TokenEndpoint = gitLabSettingsTokenEndpoint })
-		th.App.UpdateConfig(func(cfg *model.Config) { cfg.GitLabSettings.UserAPIEndpoint = gitLabSettingsUserAPIEndpoint })
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.KeycloakSettings.Enable = keycloakSettingsEnable })
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.KeycloakSettings.AuthEndpoint = keycloakSettingsAuthEndpoint })
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.KeycloakSettings.Id = keycloakSettingsId })
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.KeycloakSettings.Secret = keycloakSettingsSecret })
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.KeycloakSettings.TokenEndpoint = keycloakSettingsTokenEndpoint })
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.KeycloakSettings.UserAPIEndpoint = keycloakSettingsUserAPIEndpoint })
 		th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableOAuthServiceProvider = enableOAuthServiceProvider })
 	}()
 
-	r, err := HTTPGet(apiClient.URL+"/login/gitlab/complete?code=123", apiClient.HTTPClient, "", true)
+	r, err := HTTPGet(apiClient.URL+"/login/keycloak/complete?code=123", apiClient.HTTPClient, "", true)
 	assert.Error(t, err)
 	closeBody(r)
 
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.Enable = true })
-	r, err = HTTPGet(apiClient.URL+"/login/gitlab/complete?code=123&state=!#$#F@#Yˆ&~ñ", apiClient.HTTPClient, "", true)
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.Enable = true })
+	r, err = HTTPGet(apiClient.URL+"/login/keycloak/complete?code=123&state=!#$#F@#Yˆ&~ñ", apiClient.HTTPClient, "", true)
 	assert.Error(t, err)
 	closeBody(r)
 
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.AuthEndpoint = apiClient.URL + "/oauth/authorize" })
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.Id = model.NewId() })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.AuthEndpoint = apiClient.URL + "/oauth/authorize" })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.Id = model.NewId() })
 
 	stateProps := map[string]string{}
 	stateProps["action"] = model.OAuthActionLogin
 	stateProps["team_id"] = th.BasicTeam.Id
-	stateProps["redirect_to"] = *th.App.Config().GitLabSettings.AuthEndpoint
+	stateProps["redirect_to"] = *th.App.Config().KeycloakSettings.AuthEndpoint
 
 	state := base64.StdEncoding.EncodeToString([]byte(model.MapToJSON(stateProps)))
-	r, err = HTTPGet(apiClient.URL+"/login/gitlab/complete?code=123&state="+url.QueryEscape(state), apiClient.HTTPClient, "", true)
+	r, err = HTTPGet(apiClient.URL+"/login/keycloak/complete?code=123&state="+url.QueryEscape(state), apiClient.HTTPClient, "", true)
 	assert.Error(t, err)
 	closeBody(r)
 
-	stateProps["hash"] = utils.HashSha256(*th.App.Config().GitLabSettings.Id)
+	stateProps["hash"] = utils.HashSha256(*th.App.Config().KeycloakSettings.Id)
 	state = base64.StdEncoding.EncodeToString([]byte(model.MapToJSON(stateProps)))
-	r, err = HTTPGet(apiClient.URL+"/login/gitlab/complete?code=123&state="+url.QueryEscape(state), apiClient.HTTPClient, "", true)
+	r, err = HTTPGet(apiClient.URL+"/login/keycloak/complete?code=123&state="+url.QueryEscape(state), apiClient.HTTPClient, "", true)
 	assert.Error(t, err)
 	closeBody(r)
 
-	// We are going to use mattermost as the provider emulating gitlab
+	// We are going to use mattermost as the provider emulating keycloak
 	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOAuthServiceProvider = true })
 
 	defaultRolePermissions := th.SaveDefaultRolePermissions(t)
@@ -530,8 +530,8 @@ func TestOAuthComplete(t *testing.T) {
 		Description:  "test",
 		ClientSecret: model.NewId(), // Explicitly set secret to make it confidential
 		CallbackUrls: []string{
-			apiClient.URL + "/signup/" + model.ServiceGitlab + "/complete",
-			apiClient.URL + "/login/" + model.ServiceGitlab + "/complete",
+			apiClient.URL + "/signup/" + model.ServiceKeycloak + "/complete",
+			apiClient.URL + "/login/" + model.ServiceKeycloak + "/complete",
 		},
 		CreatorId: th.SystemAdminUser.Id,
 		IsTrusted: true,
@@ -539,11 +539,11 @@ func TestOAuthComplete(t *testing.T) {
 	oauthApp, appErr := th.App.CreateOAuthApp(oauthApp)
 	require.Nil(t, appErr)
 
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.Id = oauthApp.Id })
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.Secret = oauthApp.ClientSecret })
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.AuthEndpoint = apiClient.URL + "/oauth/authorize" })
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.TokenEndpoint = apiClient.URL + "/oauth/access_token" })
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.UserAPIEndpoint = apiClient.APIURL + "/users/me" })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.Id = oauthApp.Id })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.Secret = oauthApp.ClientSecret })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.AuthEndpoint = apiClient.URL + "/oauth/authorize" })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.TokenEndpoint = apiClient.URL + "/oauth/access_token" })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.UserAPIEndpoint = apiClient.APIURL + "/users/me" })
 
 	provider := &MattermostTestProvider{}
 
@@ -563,29 +563,29 @@ func TestOAuthComplete(t *testing.T) {
 	code := rurl.Query().Get("code")
 	stateProps["action"] = model.OAuthActionEmailToSSO
 	delete(stateProps, "team_id")
-	stateProps["redirect_to"] = *th.App.Config().GitLabSettings.AuthEndpoint
-	stateProps["hash"] = utils.HashSha256(*th.App.Config().GitLabSettings.Id)
+	stateProps["redirect_to"] = *th.App.Config().KeycloakSettings.AuthEndpoint
+	stateProps["hash"] = utils.HashSha256(*th.App.Config().KeycloakSettings.Id)
 	stateProps["redirect_to"] = "/oauth/authorize"
 	state = base64.StdEncoding.EncodeToString([]byte(model.MapToJSON(stateProps)))
-	r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceGitlab+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false)
+	r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceKeycloak+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false)
 	if err == nil {
 		closeBody(r)
 	}
 
-	einterfaces.RegisterOAuthProvider(model.ServiceGitlab, provider)
+	einterfaces.RegisterOAuthProvider(model.ServiceKeycloak, provider)
 
 	redirect, _, err = apiClient.AuthorizeOAuthApp(context.Background(), authRequest)
 	require.NoError(t, err)
 	rurl, _ = url.Parse(redirect)
 
 	code = rurl.Query().Get("code")
-	r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceGitlab+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false)
+	r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceKeycloak+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false)
 	if err == nil {
 		closeBody(r)
 	}
 
 	_, nErr := th.App.Srv().Store().User().UpdateAuthData(
-		th.BasicUser.Id, model.ServiceGitlab, &th.BasicUser.Email, th.BasicUser.Email, true)
+		th.BasicUser.Id, model.ServiceKeycloak, &th.BasicUser.Email, th.BasicUser.Email, true)
 	require.NoError(t, nErr)
 
 	redirect, _, err = apiClient.AuthorizeOAuthApp(context.Background(), authRequest)
@@ -595,7 +595,7 @@ func TestOAuthComplete(t *testing.T) {
 	code = rurl.Query().Get("code")
 	stateProps["action"] = model.OAuthActionLogin
 	state = base64.StdEncoding.EncodeToString([]byte(model.MapToJSON(stateProps)))
-	if r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceGitlab+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false); err == nil {
+	if r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceKeycloak+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false); err == nil {
 		closeBody(r)
 	}
 
@@ -606,7 +606,7 @@ func TestOAuthComplete(t *testing.T) {
 	code = rurl.Query().Get("code")
 	delete(stateProps, "action")
 	state = base64.StdEncoding.EncodeToString([]byte(model.MapToJSON(stateProps)))
-	if r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceGitlab+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false); err == nil {
+	if r, err = HTTPGet(apiClient.URL+"/login/"+model.ServiceKeycloak+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false); err == nil {
 		closeBody(r)
 	}
 
@@ -617,7 +617,7 @@ func TestOAuthComplete(t *testing.T) {
 	code = rurl.Query().Get("code")
 	stateProps["action"] = model.OAuthActionSignup
 	state = base64.StdEncoding.EncodeToString([]byte(model.MapToJSON(stateProps)))
-	if r, err := HTTPGet(apiClient.URL+"/login/"+model.ServiceGitlab+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false); err == nil {
+	if r, err := HTTPGet(apiClient.URL+"/login/"+model.ServiceKeycloak+"/complete?code="+url.QueryEscape(code)+"&state="+url.QueryEscape(state), apiClient.HTTPClient, "", false); err == nil {
 		closeBody(r)
 	}
 }
@@ -630,19 +630,19 @@ func TestOAuthComplete_ErrorMessages(t *testing.T) {
 		AppContext: th.Context,
 		Logger:     th.TestLogger,
 		Params: &Params{
-			Service: "gitlab",
+			Service: "keycloak",
 		},
 	}
 
-	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GitLabSettings.Enable = true })
+	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.KeycloakSettings.Enable = true })
 	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableOAuthServiceProvider = true })
 	provider := &MattermostTestProvider{}
-	einterfaces.RegisterOAuthProvider(model.ServiceGitlab, provider)
+	einterfaces.RegisterOAuthProvider(model.ServiceKeycloak, provider)
 
 	responseWriter := httptest.NewRecorder()
 
 	// Renders for web & mobile app with webview
-	request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/signup/gitlab/complete?code=1234", nil)
+	request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/signup/keycloak/complete?code=1234", nil)
 	require.NoError(t, err)
 
 	completeOAuth(c, responseWriter, request)
@@ -653,7 +653,7 @@ func TestOAuthComplete_ErrorMessages(t *testing.T) {
 	stateProps["action"] = model.OAuthActionMobile
 	stateProps["redirect_to"] = th.App.Config().NativeAppSettings.AppCustomURLSchemes[0]
 	state := base64.StdEncoding.EncodeToString([]byte(model.MapToJSON(stateProps)))
-	request2, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/signup/gitlab/complete?code=1234&state="+url.QueryEscape(state), nil)
+	request2, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/signup/keycloak/complete?code=1234&state="+url.QueryEscape(state), nil)
 	require.NoError(t, err)
 
 	completeOAuth(c, responseWriter, request2)
@@ -711,7 +711,7 @@ func (m *MattermostTestProvider) GetUserFromJSON(_ request.CTX, data io.Reader, 
 }
 
 func (m *MattermostTestProvider) GetSSOSettings(_ request.CTX, config *model.Config, service string) (*model.SSOSettings, error) {
-	return &config.GitLabSettings, nil
+	return &config.KeycloakSettings, nil
 }
 
 func (m *MattermostTestProvider) GetUserFromIdToken(_ request.CTX, token string) (*model.User, error) {

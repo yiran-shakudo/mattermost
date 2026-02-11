@@ -602,8 +602,8 @@
     "translation": "Bạn không thể phản ứng trong một kênh lưu trữ."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Điều khoản dịch vụ của GitLab đã được cập nhật. Vui lòng truy cập gitlab.com để chấp nhận chúng và sau đó thử đăng nhập lại vào Matter Extreme."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Điều khoản dịch vụ của Keycloak đã được cập nhật. Vui lòng truy cập keycloak.com để chấp nhận chúng và sau đó thử đăng nhập lại vào Matter Extreme."
   },
   {
     "id": "ent.ldap_groups.no_rows",

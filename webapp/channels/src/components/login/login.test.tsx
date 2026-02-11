@@ -46,14 +46,14 @@ describe('components/login/Login', () => {
                     EnableSignInWithEmail: 'false',
                     EnableSignInWithUsername: 'false',
                     EnableSignUpWithEmail: 'false',
-                    EnableSignUpWithGitLab: 'false',
+                    EnableSignUpWithKeycloak: 'false',
                     EnableSignUpWithOffice365: 'false',
                     EnableSignUpWithGoogle: 'false',
                     EnableSignUpWithOpenId: 'false',
                     EnableOpenServer: 'false',
                     LdapLoginFieldName: '',
-                    GitLabButtonText: '',
-                    GitLabButtonColor: '',
+                    KeycloakButtonText: '',
+                    KeycloakButtonColor: '',
                     OpenIdButtonText: '',
                     OpenIdButtonColor: '',
                     SamlLoginButtonText: '',
@@ -297,15 +297,15 @@ describe('components/login/Login', () => {
         expect(screen.queryByText('Your session has expired. Please log in again.')).not.toBeInTheDocument();
     });
 
-    it('should handle gitlab text and color props', () => {
+    it('should handle keycloak text and color props', () => {
         const state = mergeObjects(baseState, {
             entities: {
                 general: {
                     config: {
                         EnableSignInWithEmail: 'true',
-                        EnableSignUpWithGitLab: 'true',
-                        GitLabButtonText: 'GitLab 2',
-                        GitLabButtonColor: '#00ff00',
+                        EnableSignUpWithKeycloak: 'true',
+                        KeycloakButtonText: 'Keycloak 2',
+                        KeycloakButtonColor: '#00ff00',
                     },
                 },
             },
@@ -316,7 +316,7 @@ describe('components/login/Login', () => {
             state,
         );
 
-        const button = screen.getByRole('link', {name: 'Gitlab Icon GitLab 2'});
+        const button = screen.getByRole('link', {name: 'Keycloak Icon Keycloak 2'});
 
         expect(button.style).toMatchObject({
             color: 'rgb(0, 255, 0)',

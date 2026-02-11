@@ -441,7 +441,7 @@
   "user.settings.display.timezone": "Ζώνη ώρας",
   "user.settings.general.close": "Κλείσιμο",
   "user.settings.general.email": "Email",
-  "user.settings.general.emailGitlabCantUpdate": "Η σύνδεση πραγματοποιείται μέσω του GitLab. Δεν είναι δυνατή η ενημέρωση του email. Η διεύθυνση email που χρησιμοποιείται για ειδοποιήσεις είναι {email}.",
+  "user.settings.general.emailKeycloakCantUpdate": "Η σύνδεση πραγματοποιείται μέσω του Keycloak. Δεν είναι δυνατή η ενημέρωση του email. Η διεύθυνση email που χρησιμοποιείται για ειδοποιήσεις είναι {email}.",
   "user.settings.general.emailGoogleCantUpdate": "Η σύνδεση πραγματοποιείται μέσω της Google. Δεν είναι δυνατή η ενημέρωση του email. Η διεύθυνση email που χρησιμοποιείται για ειδοποιήσεις είναι {email}.",
   "user.settings.general.emailLdapCantUpdate": "Η σύνδεση πραγματοποιείται μέσω AD / LDAP. Δεν είναι δυνατή η ενημέρωση του email. Η διεύθυνση email που χρησιμοποιείται για ειδοποιήσεις είναι {email}.",
   "user.settings.general.emailOffice365CantUpdate": "Η σύνδεση πραγματοποιείται μέσω του Office 365. Δεν είναι δυνατή η ενημέρωση του email. Η διεύθυνση email που χρησιμοποιείται για ειδοποιήσεις είναι {email}.",

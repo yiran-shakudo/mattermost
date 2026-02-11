@@ -24,7 +24,7 @@ describe('components/AnnouncementBar', () => {
         enableBanner: true,
         bannerColor: 'green',
         bannerTextColor: 'black',
-        enableSignUpWithGitLab: false,
+        enableSignUpWithKeycloak: false,
         message: 'text',
         announcementBarCount: 0,
         actions: {

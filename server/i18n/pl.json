@@ -4400,8 +4400,8 @@
     "translation": "Nie można połączyć się z serwerem WebSocket."
   },
   {
-    "id": "oauth.gitlab.tos.error",
-    "translation": "Warunki korzystania z usług GitLab zostały zaktualizowane. Proszę przejść do {{.URL}}, aby je zaakceptować, a następnie spróbować ponownie zalogować się do Mattermost."
+    "id": "oauth.keycloak.tos.error",
+    "translation": "Warunki korzystania z usług Keycloak zostały zaktualizowane. Proszę przejść do {{.URL}}, aby je zaakceptować, a następnie spróbować ponownie zalogować się do Mattermost."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",
